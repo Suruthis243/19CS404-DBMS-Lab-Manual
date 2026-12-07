@@ -1,4 +1,5 @@
 # Experiment 2: DDL Commands
+
 ## AIM
 To study and implement DDL commands and different types of constraints.
 
@@ -104,79 +105,27 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
-Create a table named Orders with the following columns:
+Create a table named Department with the following constraints:
+DepartmentID as INTEGER should be the primary key.
+DepartmentName as TEXT should be unique and not NULL.
+Location as TEXT.
 
-OrderID as INTEGER
-OrderDate as TEXT
-CustomerID as INTEGER
+<img width="828" height="117" alt="image" src="https://github.com/user-attachments/assets/791590c7-2570-468f-9207-31ec5d4acee9" />
 
-```
-CREATE TABLE Orders(
-OrderID INTEGER,
-OrderDate TEXT,
-CustomerID INTEGER
-);
 
+```sql
+create table Department(
+DepartmentID INTEGER primary key ,
+DepartmentName text UNIQUE not null  ,
+Location text);
 ```
 
 **Output:**
 
-<img width="1273" height="782" alt="Screenshot 2026-11-19 211914" src="https://github.com/user-attachments/assets/cbb8b5ff-c9c6-4272-855a-5b2670797135" />
+<img width="1368" height="157" alt="image" src="https://github.com/user-attachments/assets/3ae56c70-9fff-4fc7-91b1-82cdb2b4ff21" />
 
 
 **Question 2**
----
-Write an SQL query to add a new column email of type TEXT to the Student_details table, and ensure that this column cannot contain NULL values and make default value as 'Invalid'
-```
-ALTER TABLE Student_details
-ADD COLUMN email TEXT NOT NULL DEFAULT 'Invalid';
-```
-
-**Output:**
-
-<img width="1298" height="681" alt="Screenshot 2026-11-19 212046" src="https://github.com/user-attachments/assets/f4830a01-b3f2-4683-956d-13d4c1d96ebd" />
-
-**Question 3**
----
-Create a table named Shipments with the following constraints:
-ShipmentID as INTEGER should be the primary key.
-ShipmentDate as DATE.
-SupplierID as INTEGER should be a foreign key referencing Suppliers(SupplierID).
-OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
-```
-CREATE TABLE Shipments(
-ShipmentID INTEGER PRIMARY KEY,
-ShipmentDate DATE,
-SupplierID INTEGER,
-OrderID INTEGER,
-FOREIGN KEY(SupplierID)REFERENCES Suppliers(SupplierID)
-FOREIGN KEY(OrderID)REFERENCES Orders(OrderID)
-);
-
-
-
-```
-
-**Output:**
-
-<img width="1282" height="693" alt="Screenshot 2026-11-19 212311" src="https://github.com/user-attachments/assets/21eaec99-ce08-447f-b42b-fe4f3779ba0d" />
-
-
-**Question 4**
----
-Write a SQL query to add a column named Date_of_birth as Date in the Student_details table.
-
-```
-alter table Student_details
-add Date_of_birth  Date;
-```
-
-**Output:**
-
-<img width="1302" height="787" alt="Screenshot 2026-11-19 212441" src="https://github.com/user-attachments/assets/cf4c1b9e-597c-42a6-9bf9-43f2682d5056" />
-
-
-**Question 5**
 ---
 Insert the following employees into the Employee table:
 
@@ -185,119 +134,237 @@ EmployeeID  Name        Position    Department  Salary
 2           John Smith  Developer   IT          75000
 3           Anna Bell   Designer    Marketing   68000
 
+
+<img width="475" height="127" alt="image" src="https://github.com/user-attachments/assets/74fd23ba-e876-4b5f-adfd-fb91acf01948" />
+
+
+```sql
+insert into Employee(EmployeeID,Name,Position,Department,Salary) values(2,'John Smith','Developer','IT',75000);
+insert into Employee(EmployeeID,Name,Position,Department,Salary) values(3,'Anna Bell','Designer',"Marketing",68000);
 ```
-INSERT INTO Employee
-(EmployeeID,Name,Position,Department,Salary)
-values('2','John Smith','Developer','IT','75000'),
-      ('3','Anna Bell','Designer','Marketing','68000');
+**Output:**
+
+<img width="1166" height="204" alt="image" src="https://github.com/user-attachments/assets/125cd11f-dba8-47db-9073-c5098321e265" />
+
+
+**Question 3**
+---
+Insert a new product with ProductID 101, Name Laptop, Category Electronics, Price 1500, and Stock 50 into the Products table.
+
+<img width="603" height="121" alt="image" src="https://github.com/user-attachments/assets/120ab450-ec85-488e-9510-d63e4d8b39fc" />
+
+
+```sql
+insert into Products(ProductID,Name,Category,Price,Stock)values(101,'Laptop','Electronics',1500,50);
 
 ```
 
 **Output:**
 
-<img width="1276" height="782" alt="Screenshot 2026-11-19 212610" src="https://github.com/user-attachments/assets/f45f0c96-62b7-44fd-ae1b-42edcb8c639c" />
+<img width="1089" height="132" alt="image" src="https://github.com/user-attachments/assets/8fc72705-d81e-44cc-8b63-264cf21e4108" />
+
+**Question 4**
+---
+Create a table named Orders with the following columns:
+
+OrderID as INTEGER
+OrderDate as TEXT
+CustomerID as INTEGER
+
+<img width="552" height="151" alt="image" src="https://github.com/user-attachments/assets/6ddbd3e6-6211-4648-ab57-99127ec88df1" />
+
+
+```sql
+create table Orders(
+OrderID INTEGER,
+OrderDate TEXT,
+CustomerID INTEGER);
+```
+
+**Output:**
+
+<img width="1112" height="227" alt="image" src="https://github.com/user-attachments/assets/d74b2164-1844-4ab4-b010-8459b540d334" />
+
+
+**Question 5**
+---
+Write a SQL Query  to change the name of attribute "name" to "first_name"  and add mobilenumber as number ,DOB as Date in the table Companies. 
+
+ For example:
+
+Test	Result
+pragma table_info('Companies');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          int         0                       0
+1           first_name  varchar(50  0                       0
+2           address     text        0                       0
+3           email       varchar(50  0                       0
+4           phone       varchar(10  0                       0
+5           mobilenumb  number      0                       0
+6           DOB         Date        0                       0
+
+```sql
+alter table Companies rename column name to first_name;
+alter table Companies add column mobilenumber number;
+alter table Companies add column DOB Date;
+```
+
+**Output:**
+<img width="1073" height="199" alt="image" src="https://github.com/user-attachments/assets/6f5b3950-8505-4421-a874-9969f350213d" />
+
+
 
 **Question 6**
 ---
-Insert a student with RollNo 201, Name David Lee, Gender M, Subject Physics, and MARKS 92 into the Student_details table.
+Create a table named Reviews with the following columns:
 
-```
-INSERT into Student_details(RollNo,Name,Gender,Subject,MARKS)
-VALUES(201,'David Lee','M','Physics',92);
+ReviewID as INTEGER
+ProductID as INTEGER
+Rating as REAL
+ReviewText as TEXT
+For example:
+
+Test	Result
+pragma table_info('Reviews');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           ReviewID    INTEGER     0                       0
+1           ProductID   INTEGER     0                       0
+2           Rating      REAL        0                       0
+3           ReviewText  TEXT        0                       0
+
+
+```sql
+create table Reviews(
+ReviewID  INTEGER,
+ProductID  INTEGER,
+Rating  REAL,
+ReviewText  TEXT);
 ```
 
 **Output:**
 
-<img width="1291" height="676" alt="Screenshot 2026-11-19 212748" src="https://github.com/user-attachments/assets/b8f567d8-6326-4e66-8344-573a642bdad1" />
+<img width="1191" height="212" alt="image" src="https://github.com/user-attachments/assets/0a88dd08-ee25-416b-a963-70f2fd39c125" />
 
 
 **Question 7**
 ---
-Create a table named Products with the following constraints:
+Write an SQL query to add two new columns, designation and net_salary, to the table Companies. The designation column should have a data type of varchar(50), and the net_salary column should have a data type of number.
 
-ProductID should be the primary key.
-ProductName should be NOT NULL.
-Price is of real datatype and should be greater than 0.
-Stock is of integer datatype and should be greater than or equal to 0.
-```
-CREATE TABLE Products(
-ProductID primary key,
-ProductName NOT NULL,
-Price real check(Price>0),
-Stock integer check(Stock>=0)
-);
+ For example:
+
+Test	Result
+pragma table_info('Companies');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          int         0                       0
+1           name        varchar(50  0                       0
+2           address     text        0                       0
+3           email       varchar(50  0                       0
+4           phone       varchar(10  0                       0
+5           designatio  varchar(50  0                       0
+6           net_salary  number      0                       0
 
 
+```sql
+alter table Companies add column designation varchar(50);
+alter table Companies add column net_salary number;
 ```
 
 **Output:**
 
-<img width="1250" height="700" alt="Screenshot 2026-11-19 213002" src="https://github.com/user-attachments/assets/ad94963a-32f7-45c1-8081-8f004482f7ea" />
+<img width="1073" height="199" alt="image" src="https://github.com/user-attachments/assets/c67cd7b8-cf72-4ef5-9acc-21dd210ba566" />
 
 
 **Question 8**
 ---
-Create a new table named products with the following specifications:
-product_id as INTEGER and primary key.
-product_name as TEXT and not NULL.
-list_price as DECIMAL (10, 2) and not NULL.
-discount as DECIMAL (10, 2) with a default value of 0 and not NULL.
-A CHECK constraint at the table level to ensure:
-list_price is greater than or equal to discount
-discount is greater than or equal to 0
-list_price is greater than or equal to 0
+Create a table named Employees with the following columns:
 
-```
-CREATE TABLE products(
-product_id INTEGER PRIMARY KEY,
-product_name TEXT NOT NULL,
-list_price DECIMAL(10,2) NOT NULL CHECK((list_price>=discount) and (list_price>=0)),
-discount DECIMAL(10,2) DEFAULT 0 NOT NULL CHECK(discount>=0));
+EmployeeID as INTEGER
+FirstName as TEXT
+LastName as TEXT
+HireDate as DATE
+For example:
 
+Test	Result
+pragma table_info('Employees');
+cid   name        type        notnull     dflt_value  pk
+----  ----------  ----------  ----------  ----------  ----------
+0     EmployeeID  INTEGER     0                       0
+1     FirstName   TEXT        0                       0
+2     LastName    TEXT        0                       0
+3     HireDate    DATE        0                       0
+```sql
+create table Employees(
+EmployeeID INTEGER,
+FirstName TEXT,
+LastName TEXT,
+HireDate DATE);
 ```
 
 **Output:**
 
-<img width="1300" height="730" alt="Screenshot 2026-11-19 213207" src="https://github.com/user-attachments/assets/5f532fa6-c601-412d-ad92-bc004a7e8c9b" />
+<img width="1009" height="183" alt="image" src="https://github.com/user-attachments/assets/f095c0b7-fed0-4914-bde6-b9f1f2788cf9" />
+
 
 **Question 9**
 ---
-Create a table named Orders with the following constraints:
-OrderID as INTEGER should be the primary key.
-OrderDate as DATE should be not NULL.
-CustomerID as INTEGER should be a foreign key referencing Customers(CustomerID).
+Insert all customers from Old_customers into Customers
 
+Table attributes are CustomerID, Name, Address, Email
+
+For example:
+
+Test	Result
+select * from Customers;
+CustomerID  Name             Address         Email
+----------  ---------------  --------------  ---------------------
+301         Michael Johnson  123 Elm Street  michael.j@example.com
+302         Sarah Lee        456 Oak Avenue  sarah.lee@example.com
+303         David Wilson     789 Pine Road   david.w@example.com
+
+
+```sql
+insert into Customers select* from old_customers;
 ```
-CREATE TABLE Orders(
-OrderID INTEGER PRIMARY KEY,
-OrderDate DATE NOT NULL,
-CustomerID INTEGER,
-FOREIGN KEY(CustomerID)REFERENCES Customers(CustomerID)
+
+**Output:**
+
+<img width="1007" height="156" alt="image" src="https://github.com/user-attachments/assets/716ef1dc-937e-4606-9afc-2ab1368b07d5" />
+
+
+**Question 10**
+---
+Create a table named Products with the following constraints:
+ProductID as INTEGER should be the primary key.
+ProductName as TEXT should be unique and not NULL.
+Price as REAL should be greater than 0.
+StockQuantity as INTEGER should be non-negative.
+For example:
+
+Test	Result
+INSERT INTO Products (ProductID, ProductName, Price, StockQuantity) VALUES (1, 'Laptop', 999.99, 10);
+select * from Products;
+ProductID   ProductName  Price       StockQuantity
+----------  -----------  ----------  -------------
+1           Laptop       999.99      10
+
+
+```sql
+Create table Products(
+
+ProductID INTEGER primary key,
+ProductName TEXT unique not NULL,
+Price REAL check(Price>0),
+StockQuantity INTEGER check (StockQuantity>=0)
 );
 
 ```
 
 **Output:**
 
-<img width="1276" height="717" alt="Screenshot 2026-11-19 213358" src="https://github.com/user-attachments/assets/3194401c-5aca-4849-8cb1-0076c42c497c" />
-
-
-**Question 10**
----
-Insert all employees from Former_employees into Employee
-
-Table attributes are EmployeeID, Name, Department, Salary
-
-```
-INSERT INTO Employee (EmployeeID, Name, Department, Salary)
-SELECT EmployeeID, Name, Department, Salary
-FROM Former_employees;
-
-```
-
-**Output:**
-
-<img width="1246" height="712" alt="Screenshot 2026-11-19 213601" src="https://github.com/user-attachments/assets/38887bdc-7397-4f36-be9a-9b72c6933512" />
+<img width="1188" height="148" alt="image" src="https://github.com/user-attachments/assets/65e6c4a3-5adb-4d8c-815d-599b3e6e6394" />
 
 
 
