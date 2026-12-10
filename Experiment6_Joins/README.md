@@ -54,209 +54,221 @@ ON table1.column = table2.column;
 
 **Question 1**
 
-<img width="1371" height="274" alt="image" src="https://github.com/user-attachments/assets/041a2f1f-d870-4403-9f29-df2a9ed01cea" />
 
-
-```sql
-SELECT c.*
-FROM customer c
-LEFT JOIN orders o ON c.customer_id = o.customer_id
-WHERE o.ord_date BETWEEN '2012-07-01' AND '2012-07-30';
+<img width="1362" height="462" alt="image" src="https://github.com/user-attachments/assets/08544525-bc0b-4698-a772-db9775d47501" />
 
 ```
-
+SELECT 
+    p.first_name AS patient_name,
+    t.*
+FROM 
+    patients p
+INNER JOIN 
+    test_results t ON p.patient_id = t.patient_id
+WHERE 
+    t.test_name = 'Blood Pressure';
+```
 **Output:**
 
-<img width="1148" height="332" alt="image" src="https://github.com/user-attachments/assets/284686f9-be9f-40ff-b74a-68fd6cc90cf3" />
+
+<img width="1301" height="265" alt="image" src="https://github.com/user-attachments/assets/d4303813-ce72-47a4-b0c1-fe2d5d352e2b" />
+
 
 
 **Question 2**
 
-<img width="1334" height="459" alt="image" src="https://github.com/user-attachments/assets/85d0c1aa-9b5a-4d8c-81a5-1db63777fbd2" />
 
-
-```sql
-SELECT n.*
-FROM nurses n
-INNER JOIN departments d ON n.department_id = d.department_id
-WHERE d.department_name = 'Pediatrics';
+<img width="947" height="926" alt="image" src="https://github.com/user-attachments/assets/24595906-6ca6-44ea-ba7d-f4d72967727a" />
 
 ```
-
+SELECT 
+    o.ord_no,
+    o.ord_date,
+    o.purch_amt,
+    c.cust_name AS "Customer Name",
+    c.grade,
+    s.name AS "Salesman",
+    s.commission
+FROM orders o
+JOIN customer c
+    ON o.customer_id = c.customer_id
+JOIN salesman s
+    ON o.salesman_id = s.salesman_id;
+```
 **Output:**
 
-<img width="989" height="332" alt="image" src="https://github.com/user-attachments/assets/bf5479f0-a1c0-4c4a-9d49-7e7804d3abd2" />
+
+<img width="1347" height="825" alt="image" src="https://github.com/user-attachments/assets/034e58a5-6bf6-4ce9-84d8-03d05f28a5e4" />
 
 
 **Question 3**
 
-<img width="1070" height="659" alt="image" src="https://github.com/user-attachments/assets/802a2969-6b9c-41dd-9794-a28dfa930d84" />
 
-
-```sql
-SELECT 
-    c.cust_name AS "Customer Name",
-    c.city,
-    s.name AS "Salesman",
-    s.commission
-FROM customer c
-INNER JOIN salesman s ON c.salesman_id = s.salesman_id;
+<img width="1327" height="277" alt="image" src="https://github.com/user-attachments/assets/30d32a2d-269c-4cca-8849-0f50aa0d9661" />
 
 ```
-
+SELECT c.cust_name, s.name
+FROM customer c
+LEFT JOIN salesman s ON c.salesman_id = s.salesman_id
+WHERE c.city = s.city;
+```
 **Output:**
 
-<img width="1084" height="673" alt="image" src="https://github.com/user-attachments/assets/ca2cf302-f3fd-4c9d-8e86-e546e098bc5b" />
+
+<img width="607" height="367" alt="image" src="https://github.com/user-attachments/assets/7d4e6320-f0f0-4bfd-9b9d-ee0415c73748" />
 
 
 **Question 4**
 
-<img width="957" height="598" alt="image" src="https://github.com/user-attachments/assets/58af89dc-7486-44de-9b2a-6ff2a6f24e60" />
 
-
-```sql
-SELECT s.name AS "Salesman",
-       c.cust_name,
-       s.city
-FROM salesman s
-INNER JOIN customer c ON s.city = c.city;
+<img width="1347" height="471" alt="image" src="https://github.com/user-attachments/assets/95ce82e0-4d7e-43c0-8d4b-ff55e08f9796" />
 
 ```
-
+SELECT 
+    n.*
+FROM 
+    nurses n
+INNER JOIN 
+    departments d ON n.department_id = d.department_id
+WHERE 
+    d.department_name = 'Pediatrics';
+```
 **Output:**
 
-<img width="912" height="525" alt="image" src="https://github.com/user-attachments/assets/4e3eae75-9752-4d4a-b3a2-47ebcb3aaf39" />
 
+<img width="1241" height="767" alt="image" src="https://github.com/user-attachments/assets/edc75356-67ce-44c5-a00d-84b546e87b8e" />
 
 **Question 5**
 
-<img width="1323" height="490" alt="image" src="https://github.com/user-attachments/assets/820b1602-abc4-4401-bbbc-ec118cb42040" />
 
-
-```sql
-SELECT 
-    p.first_name AS patient_name,
-    d.first_name AS doctor_name
-FROM patients p
-INNER JOIN doctors d ON p.doctor_id = d.doctor_id
-WHERE p.discharge_date IS NULL;
-
+<img width="1097" height="652" alt="image" src="https://github.com/user-attachments/assets/31c29792-29fa-4ab6-adad-14e3f39efba2" />
 
 ```
-
+SELECT c.cust_name, c.city, c.grade, s.name AS Salesman, s.city
+FROM customer c
+JOIN salesman s
+ON c.salesman_id = s.salesman_id
+ORDER BY c.customer_id ASC;
+```
 **Output:**
 
-<img width="814" height="375" alt="image" src="https://github.com/user-attachments/assets/ebe3e987-a612-4fbc-88a5-9cab7fbccc0e" />
+
+<img width="1212" height="617" alt="image" src="https://github.com/user-attachments/assets/2a7c6be4-1837-4537-9022-3fa4ae8eb237" />
+
 
 
 **Question 6**
 
-<img width="1257" height="619" alt="image" src="https://github.com/user-attachments/assets/8500576b-c2ce-4995-a21f-40eab1ea2cda" />
 
-
-```sql
-SELECT 
-    c.cust_name AS "Customer Name",
-    c.city,
-    s.name AS "Salesman",
-    s.commission
-FROM customer c
-INNER JOIN salesman s ON c.salesman_id = s.salesman_id
-WHERE s.commission > 0.12;
+<img width="1287" height="640" alt="image" src="https://github.com/user-attachments/assets/37ee3ce2-5472-4997-868b-fe007e92a481" />
 
 ```
-
-**Output:**
-
-<img width="1071" height="580" alt="image" src="https://github.com/user-attachments/assets/35d12d73-622c-4839-90f5-01e5072a1749" />
-
-
-**Question 7**
-
-<img width="1171" height="341" alt="image" src="https://github.com/user-attachments/assets/23e50e89-c839-4c89-a63d-578194b2066b" />
-
-
-```sql
-SELECT p.*
-FROM patients p
-INNER JOIN appointments a ON p.patient_id = a.patient_id
-WHERE a.appointment_date BETWEEN '2024-02-01' AND '2024-02-28';
-
-```
-
-**Output:**
-
-<img width="1132" height="254" alt="image" src="https://github.com/user-attachments/assets/b0752ba7-9c2b-45e7-bc3a-5b05d6567d89" />
-
-
-**Question 8**
-
-<img width="1255" height="322" alt="image" src="https://github.com/user-attachments/assets/9c768247-4191-4e46-8bb1-cfe7972ed694" />
-
-
-```sql
-SELECT 
-    c.cust_name,
-    o.ord_no,
-    o.ord_date,
-    o.purch_amt
-FROM customer c
-LEFT JOIN orders o ON c.customer_id = o.customer_id;
-
-```
-
-**Output:**
-
-<img width="791" height="652" alt="image" src="https://github.com/user-attachments/assets/a23d8028-173b-43bd-8f6d-58ac825e334c" />
-
-
-**Question 9**
-
-<img width="1046" height="476" alt="image" src="https://github.com/user-attachments/assets/1b958b1b-59d6-4361-b42f-20df80fbbb65" />
-
-
-```sql
-SELECT 
-    c.cust_name,
-    c.city AS city,
-    c.grade,
-    s.name AS Salesman,
-    s.city AS city
-FROM customer c
-INNER JOIN salesman s ON c.salesman_id = s.salesman_id
-WHERE c.grade < 300
-ORDER BY c.customer_id ASC;
-
-```
-
-**Output:**
-
-<img width="930" height="432" alt="image" src="https://github.com/user-attachments/assets/3470859a-8296-4ff6-9854-b16c711872aa" />
-
-
-**Question 10**
-
-<img width="1270" height="441" alt="image" src="https://github.com/user-attachments/assets/55ac578e-a077-47e6-9904-f2f965736b9e" />
-
-
-```sql
 SELECT 
     c.cust_name AS "Customer Name",
     c.city AS "city",
     s.name AS "Salesman",
-    s.city AS "city",
     s.commission
-FROM customer c
-INNER JOIN salesman s ON c.salesman_id = s.salesman_id
-WHERE c.city <> s.city
-  AND s.commission > 0.12;
-
+FROM 
+    customer c
+INNER JOIN 
+    salesman s ON c.salesman_id = s.salesman_id
+WHERE 
+    s.commission > 0.12;
 ```
-
 **Output:**
 
-<img width="960" height="364" alt="image" src="https://github.com/user-attachments/assets/254d8932-def8-4392-8f4b-fe7ed976a5b5" />
 
+<img width="1037" height="506" alt="image" src="https://github.com/user-attachments/assets/bb38e4f6-143a-4707-86af-a3aea8e70e4d" />
+
+
+
+**Question 7**
+
+
+<img width="1357" height="335" alt="image" src="https://github.com/user-attachments/assets/893747ad-318b-4a3f-81bb-301fbcf6126c" />
+
+```
+SELECT c.cust_name, o.ord_no, o.ord_date, o.purch_amt
+FROM customer AS c
+LEFT JOIN orders AS o
+ON c.customer_id = o.customer_id
+WHERE o.purch_amt > 1000;
+```
+**Output:**
+
+
+<img width="955" height="427" alt="image" src="https://github.com/user-attachments/assets/cc969244-b4fb-4427-bdae-5fac53db59c4" />
+
+
+
+**Question 8**
+
+
+<img width="927" height="662" alt="image" src="https://github.com/user-attachments/assets/8de0f2a3-517d-4707-b2ce-beb5779b47b0" />
+
+```
+SELECT 
+    c.cust_name AS "Customer Name", 
+    c.city, 
+    s.name AS "Salesman", 
+    s.commission
+FROM 
+    customer c
+LEFT JOIN 
+    salesman s ON c.salesman_id = s.salesman_id;
+```
+**Output:**
+
+<img width="967" height="587" alt="image" src="https://github.com/user-attachments/assets/19cf1600-4a6b-4bab-8dec-233ca0c65462" />
+
+
+**Question 9**
+
+
+<img width="1370" height="607" alt="image" src="https://github.com/user-attachments/assets/144cab65-af20-4f4d-909e-f60ca49c24bb" />
+
+```
+SELECT 
+    c.cust_name AS "Customer Name", 
+    c.city AS "city", 
+    s.name AS "Salesman", 
+    s.city AS "city", 
+    s.commission
+FROM 
+    customer c
+JOIN 
+    salesman s ON c.salesman_id = s.salesman_id
+WHERE 
+    c.city <> s.city AND s.commission > 0.12;
+```
+**Output:**
+
+
+<img width="1092" height="417" alt="image" src="https://github.com/user-attachments/assets/e8f6b6df-84ff-4a1b-b0d8-bdd9b9af9d7f" />
+
+
+**Question 10**
+
+
+<img width="1321" height="482" alt="image" src="https://github.com/user-attachments/assets/d685c9ad-bdd5-4f1a-a42c-aafc5cc27351" />
+
+```
+SELECT 
+  p.first_name AS patient_name,
+  d.first_name AS doctor_name
+FROM 
+  patients p
+INNER JOIN 
+  doctors d 
+ON 
+  p.doctor_id = d.doctor_id
+WHERE 
+  p.discharge_date IS NULL;
+```
+**Output:**
+
+
+<img width="632" height="337" alt="image" src="https://github.com/user-attachments/assets/da0fd100-81d5-4884-b193-9c4b1e6ac8f9" />
 
 
 ## RESULT
